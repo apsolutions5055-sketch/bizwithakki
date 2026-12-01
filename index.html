@@ -497,6 +497,26 @@
     }
     .vid-poster:hover .play-circle { transform: scale(1.1); }
     @keyframes playPulse { 70% { box-shadow: 0 0 0 26px rgba(242,202,107,0); } 100% { box-shadow: 0 0 0 0 rgba(242,202,107,0); } }
+    .step-label {
+      display: flex; align-items: center; justify-content: center; gap: 0.7rem; flex-wrap: wrap;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem;
+      color: var(--cream); margin: 0 auto 1rem; text-align: center;
+    }
+    .step-label-2 { margin-top: 2.4rem; }
+    .step-num {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #1a1204; background: linear-gradient(115deg, var(--gold), var(--gold-hi));
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+    }
+    .vid-lock {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+      text-align: center; padding: 1rem; font-size: 0.92rem; color: var(--cream-dim);
+      background:
+        linear-gradient(rgba(10,8,6,0.72), rgba(10,8,6,0.82)),
+        url('https://img.youtube.com/vi/fIYNccx0ouA/hqdefault.jpg') center/cover;
+    }
+    .vid-lock .lock-icon { font-size: 1.8rem; }
     .vid-label {
       font-size: 0.85rem; font-weight: 600; color: var(--cream);
       background: rgba(10,8,6,0.65); backdrop-filter: blur(6px);
@@ -810,6 +830,50 @@
     .seats-note .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-hi); flex-shrink: 0; animation: pulse 2.4s infinite; }
     .offer-ctas { display: grid; gap: 0.8rem; }
     .offer-ctas .btn { width: 100%; }
+    html { overflow-x: clip; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; align-items: stretch; max-width: 1180px; margin: 0 auto; }
+    @media (max-width: 980px) {
+      .pkg-grid { grid-template-columns: 1fr; max-width: 560px; }
+      .pkg-featured { order: -1; }
+    }
+    .pkg-card { max-width: none; margin: 0; padding: clamp(1.6rem, 3vw, 2.1rem); display: flex; flex-direction: column; }
+    .pkg-card .offer-badge { align-self: flex-start; margin-bottom: 1rem; }
+    .pkg-card .offer-tagline { margin-bottom: 1.1rem; }
+    .pkg-card .offer-features { margin-bottom: 1.3rem; }
+    .pkg-card .offer-features b { color: var(--cream); font-weight: 600; }
+    .pkg-featured {
+      border: 2px solid var(--gold-hi);
+      background: linear-gradient(165deg, #2a2112, var(--ink-2));
+      box-shadow: 0 0 0 6px rgba(242,202,107,0.08), 0 60px 130px -40px rgba(212,175,94,0.6);
+    }
+    .pkg-pricing { margin-bottom: 1.5rem; padding-bottom: 1.3rem; border-bottom: 1px solid var(--line-soft); }
+    .pkg-was { display: flex; align-items: baseline; gap: 0.6rem; color: var(--muted); font-size: 1rem; }
+    .pkg-was-lbl { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .pkg-was s { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+    .pkg-now { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 4vw, 2.8rem); color: var(--gold-hi); line-height: 1.1; margin: 0.25rem 0 0.6rem; }
+    .pkg-now .cur { font-size: 0.6em; vertical-align: top; margin-right: 0.08em; }
+    .pkg-save { display: inline-block; font-size: 0.78rem; font-weight: 700; color: #0e1a0e; background: var(--green); padding: 0.3rem 0.75rem; border-radius: 100px; }
+    .pkg-free { border: 1px dashed rgba(212,175,94,0.45); border-radius: var(--r-md); padding: 1rem 1.2rem; margin-bottom: 1.2rem; background: rgba(212,175,94,0.05); }
+    .pkg-free .lbl { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-hi); margin-bottom: 0.5rem; }
+    .pkg-free div:not(.lbl) { font-size: 0.9rem; color: var(--cream); padding: 0.15rem 0; }
+    .pkg-value { font-size: 0.86rem; color: var(--cream-dim); margin-bottom: 1.3rem; }
+    .pkg-value s { color: var(--muted); }
+    .pkg-value b { color: var(--gold-hi); }
+    .pkg-card .offer-ctas { margin-top: auto; }
+    .pkg-card .offer-badge { min-height: 0; }
+    .pkg-cta-note { font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 0.7rem; }
+    .btn-outline-gold { background: transparent; color: var(--gold-hi); border: 1px solid var(--gold); }
+    .btn-outline-gold:hover { background: rgba(242,202,107,0.1); }
+    .urgency-strip {
+      display: flex; align-items: center; justify-content: center; gap: 0.7rem; text-align: center;
+      max-width: 760px; margin: 0 auto 2.4rem; padding: 0.85rem 1.2rem;
+      font-size: 0.9rem; color: var(--cream-dim);
+      border: 1px solid rgba(242,202,107,0.35); border-radius: 100px; background: rgba(242,202,107,0.06);
+    }
+    .urgency-strip b { color: var(--gold-hi); }
+    .urgency-strip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex-shrink: 0; animation: pulse 1.8s infinite; }
+    @media (max-width: 640px) { .urgency-strip { border-radius: var(--r-md); font-size: 0.84rem; } }
+    .pkg-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 2rem; margin-top: 2.2rem; font-size: 0.86rem; color: var(--cream-dim); }
     .compliance-note { max-width: 620px; margin: 1.6rem auto 0; text-align: center; font-size: 0.76rem; color: var(--muted); }
 
     /* ============ FAQ ============ */
@@ -895,6 +959,258 @@
     .sticky-cta.show { transform: translateY(0); }
     .sticky-cta .btn { width: 100%; padding: 0.85rem; font-size: 0.92rem; }
     @media (max-width: 760px) { .sticky-cta { display: block; } }
+
+    /* ============ v3 · DATA STORY ============ */
+    :root {
+      --viz-1:    #b08c3a;   /* chart accent (validated, dark surface) */
+      --viz-2:    #2a9d8f;   /* chart 2nd category (validated pair) */
+      --viz-ctx:  #6b6354;   /* de-emphasis / context marks */
+      --viz-grid: #2a261d;
+      --viz-axis: #3a3428;
+      --viz-ink:  #12100b;   /* label ink inside gold/teal fills */
+      --muted-2:  #8c8473;   /* small text, AA on cards */
+    }
+    html { scroll-padding-top: 76px; }
+    .hero { position: relative; }
+    .hero-aura { inset: -20vh -10% auto; height: 120vh; }
+    .nav-links { gap: 1.6rem; }
+    .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1001; pointer-events: none; }
+    .read-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-dim), var(--gold-hi)); box-shadow: 0 0 10px rgba(242,202,107,0.5); }
+
+    .data-section--alt { background: linear-gradient(180deg, transparent, rgba(212,175,94,0.035) 50%, transparent); }
+    .pain-list { max-width: 760px; margin: 0 auto 2.4rem; }
+    .data-divider { display: flex; align-items: center; gap: 1rem; max-width: 1000px; margin: 0 auto 1.4rem; }
+    .data-divider::before, .data-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line)); }
+    .data-divider::after { background: linear-gradient(270deg, transparent, var(--line)); }
+    .data-divider span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+
+    .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; max-width: 1000px; margin: 0 auto; }
+    .dcard {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 1.05rem;
+      background: linear-gradient(160deg, var(--ink-2), #15130d);
+      border: 1px solid var(--line-soft); border-radius: var(--r-lg);
+      padding: clamp(1.4rem, 3vw, 2rem);
+      transition: border-color 0.5s, box-shadow 0.5s;
+    }
+    .dcard::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim), transparent); }
+    .dcard:hover { border-color: var(--line); box-shadow: 0 26px 60px -36px rgba(212,175,94,0.3); }
+    .dcard-kicker { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
+    .dcard h3 { font-size: clamp(1.08rem, 2.1vw, 1.28rem); line-height: 1.3; }
+    .dcard-callout { font-size: 0.92rem; line-height: 1.6; color: var(--cream-dim); padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+    .dcard-callout strong { color: var(--cream); }
+    .dcard-callout .num { font-size: 1.55rem; color: var(--gold-hi); margin-right: 0.5rem; line-height: 1; }
+    .dsrc { margin-top: auto; font-size: 0.72rem; color: var(--muted-2); }
+    .src { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.85em; white-space: nowrap; }
+    .src:hover { color: var(--gold-hi); text-decoration: underline; }
+
+    /* horizontal bars: thin, square at the baseline, 4px rounded data end, value at the tip */
+    .hbars { display: grid; gap: 1.05rem; padding: 0.2rem 0; }
+    .hbar-name { font-size: 0.84rem; color: var(--cream-dim); margin-bottom: 0.4rem; }
+    .hbar-track { display: flex; align-items: center; gap: 0.6rem; height: 22px; border-left: 1px solid var(--viz-axis); }
+    .hbar-fill { flex: none; display: block; height: 18px; width: 0; border-radius: 0 4px 4px 0; background: var(--viz-ctx); transition: width 1.1s var(--ease) 0.25s, filter 0.2s; }
+    .hbar-fill--focus { background: var(--viz-1); }
+    .reveal.visible .hbar-fill { width: calc(var(--w) * 0.76); }
+    .hbar-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.02rem; color: var(--cream); white-space: nowrap; }
+
+    /* columns */
+    .vbars { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(2.5rem, 9vw, 5rem); height: 190px; margin: 0.4rem 0 1.6rem; border-bottom: 1px solid var(--viz-axis); }
+    .vbar { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.4rem; }
+    .vbar-col { display: block; width: 24px; height: 0; border-radius: 4px 4px 0 0; background: var(--viz-ctx); transition: height 1.1s var(--ease) 0.25s, filter 0.2s; }
+    .vbar-col--focus { background: var(--viz-1); }
+    .reveal.visible .vbar-col { height: calc(var(--h) * 0.6); }
+    .vbar-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; color: var(--cream); white-space: nowrap; }
+    .vbar-x { position: absolute; bottom: -1.55rem; font-size: 0.78rem; color: var(--muted-2); font-family: 'Space Grotesk', sans-serif; }
+    .vbar-delta { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--cream); background: rgba(212,175,94,0.1); border: 1px solid var(--line); padding: 0.25rem 0.7rem; border-radius: 100px; white-space: nowrap; }
+
+    /* line chart */
+    .line-chart { width: 100%; height: auto; display: block; overflow: visible; }
+    .lc-grid { stroke: var(--viz-grid); stroke-width: 1; }
+    .lc-axis { stroke: var(--viz-axis); stroke-width: 1; }
+    .lc-line { fill: none; stroke: var(--viz-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .lc-dot { fill: var(--viz-1); stroke: #14120c; stroke-width: 2; }
+    .lc-tick { fill: var(--muted-2); font-family: 'Space Grotesk', sans-serif; font-size: 12px; }
+    .lc-val { fill: var(--cream); font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; }
+    .lc-cross { stroke: var(--muted-2); stroke-width: 1; opacity: 0; transition: opacity 0.15s; }
+    .lc-hit { fill: transparent; cursor: crosshair; outline: none; }
+    .lc-hit:focus-visible { fill: rgba(242,202,107,0.06); }
+
+    /* stat tiles */
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; max-width: 1000px; margin: 1.4rem auto 0; }
+    .stat-tile { display: flex; gap: 1.2rem; align-items: flex-start; background: var(--ink-2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 1.35rem 1.5rem; transition: border-color 0.4s, transform 0.4s var(--ease); }
+    .stat-tile:hover { border-color: var(--line); transform: translateY(-3px); }
+    .stat-tile .num { flex-shrink: 0; min-width: 4.6ch; font-size: clamp(1.75rem, 3.8vw, 2.3rem); line-height: 1.05; color: var(--gold-hi); }
+    .stat-tile p { font-size: 0.9rem; line-height: 1.6; color: var(--cream-dim); }
+    .stat-tile strong { color: var(--cream); }
+    .data-closer { max-width: 760px; margin: 2.4rem auto 0; text-align: center; font-size: 1.08rem; font-style: italic; color: var(--cream-dim); }
+    .data-closer strong { display: block; margin-top: 0.4rem; font-style: normal; color: var(--cream); font-size: 1.15em; }
+
+    .trap-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.4rem; max-width: 1000px; margin: 0 auto; align-items: stretch; }
+    .mini-stats { display: grid; gap: 1rem; }
+    .mini-stats .stat-tile { flex-direction: column; gap: 0.3rem; padding: 1.15rem 1.3rem; }
+    .mini-stats .stat-tile .num { font-size: clamp(1.5rem, 3vw, 1.85rem); min-width: 0; }
+
+    /* stress test */
+    .stress { max-width: 1000px; margin: 2.4rem auto 0; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.3rem, 3vw, 2.1rem); box-shadow: 0 40px 90px -60px rgba(212,175,94,0.4); }
+    .stress-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.3rem; }
+    .stress-head h3 { font-size: clamp(1.02rem, 2vw, 1.22rem); }
+    .stress-btn { padding: 0.75rem 1.4rem; font-size: 0.88rem; }
+    .stress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .stress-card { background: var(--ink); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 1.15rem 1.2rem; transition: border-color 0.5s, box-shadow 0.5s; }
+    .stress-title { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 0.8rem; }
+    .stack { display: flex; gap: 2px; height: 28px; }
+    .seg { flex: 0 1 var(--b); min-width: 0; height: 100%; border-radius: 4px; display: flex; align-items: center; padding: 0 0.5rem; font-size: 0.72rem; font-weight: 700; white-space: nowrap; transition: flex-basis 0.8s var(--ease), opacity 0.5s, filter 0.2s; }
+    .seg--salary { background: var(--viz-ctx); color: #fff; }
+    .seg--skill { background: var(--viz-1); color: var(--viz-ink); }
+    .stress.is-hit .seg--salary { flex-basis: 0; padding: 0; opacity: 0; }
+    .stress-total { margin-top: 0.9rem; display: flex; align-items: baseline; gap: 0.3rem; }
+    .stress-total .num { font-size: clamp(1.5rem, 3.4vw, 2rem); color: var(--cream); }
+    .stress-total .per { font-size: 0.85rem; color: var(--muted-2); }
+    .stress-verdict { font-size: 0.88rem; color: var(--cream-dim); min-height: 2.8em; margin-top: 0.2rem; }
+    .stress-breakdown { font-size: 0.74rem; color: var(--muted-2); }
+    .stress.is-hit .stress-card--one { border-color: rgba(224,85,69,0.5); box-shadow: inset 0 0 0 1px rgba(224,85,69,0.15); }
+    .stress.is-hit .stress-card--multi { border-color: rgba(34,197,94,0.45); box-shadow: inset 0 0 0 1px rgba(34,197,94,0.12); }
+    .stress-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem; }
+    .stress-note { font-size: 0.72rem; color: var(--muted-2); }
+    .viz-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.78rem; color: var(--cream-dim); }
+    .viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.45rem; vertical-align: -1px; }
+
+    /* creator economy */
+    .cv { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; background: var(--ink); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 1rem 1.2rem; }
+    .cv-item .num { display: block; font-size: clamp(1.25rem, 3vw, 1.6rem); color: var(--cream); line-height: 1.15; }
+    .cv-item--next .num { color: var(--gold-hi); }
+    .cv-item span:last-child { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-2); }
+    .cv-item--next { text-align: right; }
+    .cv-arrow { color: var(--gold); font-size: 1.4rem; }
+    .dots-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .dots { display: flex; gap: 8px; }
+    .dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--viz-ctx); opacity: 0.55; }
+    .dots i.on { background: var(--viz-1); opacity: 1; box-shadow: 0 0 0 2px #14120c, 0 0 14px rgba(176,140,58,0.65); }
+    .dots-key { font-size: 0.72rem; color: var(--muted-2); }
+
+    /* one skill -> many streams */
+    .streams { max-width: 1000px; margin: 3rem auto 0; text-align: center; }
+    .streams-title { font-size: clamp(1.15rem, 2.4vw, 1.45rem); margin-bottom: 1.5rem; }
+    .streams-hub::after { content: ""; display: block; width: 1px; height: 28px; margin: 0 auto; background: linear-gradient(var(--gold), var(--gold-dim)); }
+    .hub-node { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 1rem 1.7rem; border-radius: var(--r-md); border: 1px solid rgba(242,202,107,0.45); background: radial-gradient(100% 120% at 50% 0%, rgba(212,175,94,0.14), transparent 70%), var(--ink-2); box-shadow: 0 0 0 6px rgba(242,202,107,0.05), 0 20px 50px -30px rgba(212,175,94,0.6); }
+    .hub-icon { font-size: 1.5rem; }
+    .hub-node b { font-size: 1.05rem; color: var(--cream); }
+    .hub-node small { font-size: 0.76rem; color: var(--muted-2); }
+    .streams-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-top: 24px; }
+    .streams-grid::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; height: 1px; background: var(--gold-dim); }
+    .stream { position: relative; text-align: left; background: var(--ink-2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 1.15rem 1.1rem; transition: border-color 0.4s, transform 0.4s var(--ease); }
+    .stream::before { content: ""; position: absolute; top: -24px; left: 50%; width: 1px; height: 24px; background: var(--gold-dim); }
+    .stream:hover { border-color: var(--line); transform: translateY(-4px); }
+    .stream--alt { border-style: dashed; border-color: var(--line); }
+    .s-ico { display: block; font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .stream b { display: block; font-size: 0.98rem; color: var(--cream); margin-bottom: 0.25rem; }
+    .stream p { font-size: 0.84rem; line-height: 1.55; color: var(--cream-dim); }
+    .streams-foot { margin-top: 1.4rem; font-size: 0.92rem; color: var(--cream-dim); }
+    .streams-foot strong { color: var(--cream); }
+    .streams-foot a { color: var(--gold-hi); text-decoration: none; font-weight: 600; }
+    .streams-foot a:hover { text-decoration: underline; }
+
+    /* mentor: income mix (tall segmented bar) */
+    .income-mix { background: var(--ink-2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 1.1rem 1.2rem; margin-bottom: 1.8rem; }
+    .im-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.86rem; color: var(--cream-dim); margin-bottom: 0.7rem; }
+    .im-head b { color: var(--cream); }
+    .im-head .num { font-size: 1.35rem; color: var(--gold-hi); }
+    .im-bar { display: flex; gap: 2px; height: 28px; margin-bottom: 0.7rem; }
+    .im-seg { display: flex; align-items: center; padding: 0 0.6rem; border-radius: 4px; font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--viz-ink); transition: filter 0.2s; }
+    .im-seg--a { background: var(--viz-1); }
+    .im-seg--b { background: var(--viz-2); }
+
+    /* tooltips (enhance only - every value is also printed) */
+    [data-tip] { cursor: default; }
+    [data-tip]:hover, [data-tip]:focus-visible { filter: brightness(1.18); }
+    .hbar-fill[data-tip]:focus-visible, .vbar-col[data-tip]:focus-visible, .seg[data-tip]:focus-visible, .im-seg[data-tip]:focus-visible, .dots i:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+    .viz-tip { position: fixed; z-index: 1200; pointer-events: none; max-width: 240px; background: rgba(18,16,11,0.97); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.75rem; box-shadow: 0 16px 36px -14px rgba(0,0,0,0.85); opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
+    .viz-tip.show { opacity: 1; transform: none; }
+    .viz-tip b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: var(--cream); line-height: 1.3; }
+    .viz-tip span { display: flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; color: var(--cream-dim); }
+    .viz-tip i { display: inline-block; width: 12px; height: 2px; border-radius: 2px; background: var(--k, var(--viz-1)); }
+
+    /* proof screenshots + lightbox */
+    .shots { max-width: 1000px; margin: 2.2rem auto 0; }
+    .shots-head { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 1.1rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+    .shots-head .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(34,197,94,0.7); }
+    .shots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .shot { position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 4 / 5; overflow: hidden; cursor: zoom-in; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-md); font: inherit; transition: border-color 0.4s, box-shadow 0.4s; }
+    .shot img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; transition: transform 0.8s var(--ease); }
+    .shot:hover { border-color: rgba(212,175,94,0.45); box-shadow: 0 26px 60px -34px rgba(212,175,94,0.45); }
+    .shot:hover img { transform: scale(1.04); }
+    .shot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(transparent, rgba(10,8,6,0.94)); pointer-events: none; }
+    .shot-cap { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.8rem; z-index: 1; text-align: left; font-size: 0.86rem; font-weight: 700; color: var(--cream); line-height: 1.35; }
+    .shot-cap small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--gold-hi); }
+    .shot:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+    .lightbox { margin: auto; padding: 0; border: none; background: transparent; max-width: min(92vw, 520px); max-height: 94vh; overflow: visible; }
+    .lightbox::backdrop { background: rgba(5,4,3,0.9); backdrop-filter: blur(4px); }
+    .lightbox img { display: block; max-width: 100%; max-height: 90vh; width: auto; height: auto; margin: 0 auto; border-radius: var(--r-md); border: 1px solid var(--line); }
+    .lb-close { position: absolute; top: 0.6rem; right: 0.6rem; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(10,8,6,0.85); color: var(--cream); font-size: 1rem; cursor: pointer; }
+    .lb-close:hover { color: var(--gold-hi); border-color: var(--gold); }
+
+    /* calculator */
+    .calc { display: grid; grid-template-columns: 1fr 1fr; max-width: 960px; margin: 0 auto; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 40px 90px -50px rgba(212,175,94,0.35); }
+    .calc-inputs { display: grid; gap: 2rem; align-content: center; padding: clamp(1.5rem, 3.5vw, 2.4rem); }
+    .calc-field { display: grid; gap: 0.45rem; }
+    .calc-lbl { font-size: 0.88rem; font-weight: 500; color: var(--cream-dim); }
+    .calc-lbl small { color: var(--muted-2); }
+    .calc-val { font-size: clamp(1.6rem, 3.6vw, 2.1rem); line-height: 1.1; color: var(--cream); }
+    .calc input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; cursor: pointer; }
+    .calc input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--gold) var(--p, 30%), var(--viz-grid) var(--p, 30%)); }
+    .calc input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--gold-hi); border: 3px solid var(--ink); box-shadow: 0 0 0 1px var(--gold), 0 6px 16px -4px rgba(242,202,107,0.6); }
+    .calc input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; background: var(--viz-grid); }
+    .calc input[type="range"]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--gold); }
+    .calc input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--gold-hi); border: 3px solid var(--ink); box-shadow: 0 0 0 1px var(--gold); }
+    .calc input[type="range"]:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; border-radius: 8px; }
+    .calc-scale { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted-2); }
+    .calc-result { display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.5rem, 3.5vw, 2.4rem); border-left: 1px solid var(--line); background: radial-gradient(120% 100% at 100% 0%, rgba(212,175,94,0.12), transparent 60%), var(--ink-3); }
+    .calc-k { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .calc-big .num { display: block; font-size: clamp(2.6rem, 6vw, 3.4rem); line-height: 1.05; color: var(--gold-hi); }
+    .calc-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line-soft); font-size: 0.86rem; color: var(--cream-dim); }
+    .calc-rows b { font-size: 1.02rem; color: var(--cream); white-space: nowrap; }
+    .calc-cta { width: 100%; margin-top: 0.3rem; }
+    .calc-note { text-align: center; font-size: 0.74rem; color: var(--muted-2); }
+
+    /* sources */
+    .sources { max-width: 740px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); text-align: left; }
+    .sources-title { text-align: center; margin-bottom: 0.8rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+    .sources ol { display: grid; gap: 0.4rem; padding-left: 1.4rem; }
+    .sources li { font-size: 0.74rem; line-height: 1.6; color: var(--muted-2); border-radius: 6px; transition: background 0.6s; }
+    .sources li:target { background: rgba(212,175,94,0.1); color: var(--cream-dim); }
+    .sources a { color: var(--cream-dim); }
+    .sources a:hover { color: var(--gold-hi); }
+
+    .faq-item.open .faq-a { max-height: 560px; }
+
+    @media (max-width: 900px) {
+      .trap-grid { grid-template-columns: 1fr; max-width: 560px; }
+      .streams-grid { grid-template-columns: 1fr 1fr; padding-top: 0; }
+      .streams-grid::before, .stream::before { display: none; }
+      .streams-hub::after { height: 18px; margin-bottom: 0.6rem; }
+    }
+    @media (max-width: 860px) { .dgrid { grid-template-columns: 1fr; max-width: 560px; } .stat-row { max-width: 560px; } }
+    @media (max-width: 820px) {
+      .calc { grid-template-columns: 1fr; max-width: 560px; }
+      .calc-result { border-left: none; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 700px) { .stress-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .stat-row { grid-template-columns: 1fr; gap: 1rem; }
+      .stat-tile { flex-direction: column; gap: 0.35rem; padding: 1.15rem 1.2rem; }
+      .stat-tile .num { min-width: 0; }
+      .stat-tile p, .dcard-callout { font-size: 0.86rem; }
+      .data-closer { font-size: 0.98rem; }
+      .data-divider span { font-size: 0.62rem; letter-spacing: 0.16em; }
+      .stress-head .btn { width: 100%; }
+      .shots-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.6rem; }
+      .shot { scroll-snap-align: start; }
+      .hub-node { padding: 0.9rem 1.1rem; }
+      .hub-node small { font-size: 0.7rem; }
+      .calc-big .num { font-size: 2.6rem; }
+      .hero-btns .btn-ghost { width: 100%; max-width: 340px; }
+    }
+    @media (max-width: 520px) { .streams-grid { grid-template-columns: 1fr; } }
 
     /* ============ ACCESSIBILITY / MOTION ============ */
     @media (prefers-reduced-motion: reduce) {
@@ -1006,6 +1322,30 @@
         },
         {
           "@type": "Question",
+          "name": "Can I do this alongside my job or college?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You need about 2–3 hours a day, before or after work or classes. You don't have to quit anything — start by adding a second income next to the one you already have."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a laptop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You can start with just your smartphone — no fancy setup needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a degree useless then?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A degree can still open doors, but on its own it is no longer a guarantee — 29.1% of young graduates in India were unemployed in 2022 (ILO India Employment Report 2024). The smartest move is a degree plus a high-income skill, or skill-first if college isn't the right path for you."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is this MLM or a pyramid scheme?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1014,10 +1354,26 @@
         },
         {
           "@type": "Question",
-          "name": "How much does it cost?",
+          "name": "What if this doesn't work for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A one-time investment of ₹5k–₹15k. Most students recover their investment within the first weeks of landing clients."
+            "text": "With Finance Mastery and Business Mastery, you get 5 clients to work with in your first 90 days, so you have real work to practise and earn on while you learn."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which bundle should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Influence Mastery (₹14,999) to start growing and monetizing your social media. Finance Mastery (₹18,999), the most popular, adds all 34+ courses, 1-on-1 mentorship worth ₹10,000 and 5 clients to work with in 90 days, with Influence Mastery included free. Business Mastery (₹26,999) adds private community access and lifetime membership, with both other bundles included free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it actually cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A one-time investment from ₹14,999 (Influence Mastery) to ₹26,999 (Business Mastery). Most students work towards recovering their investment once they start landing clients."
           }
         },
         {
@@ -1059,14 +1415,16 @@
 <nav>
   <a href="#" class="nav-logo">Akshay <em>Potnis</em></a>
   <div class="nav-links">
+    <a href="#why">Why Skills</a>
     <a href="#about">My Story</a>
-    <a href="#video">Proof</a>
+    <a href="#proof">Results</a>
     <a href="#how-it-works">Roadmap</a>
-    <a href="#offer">The Offer</a>
+    <a href="#offer">Bundles</a>
     <a href="#faq">FAQ</a>
   </div>
   <a href="https://wa.me/917666791220?text=Hi%20Akshay!%20I%20want%20to%20know%20more" target="_blank" rel="noopener" data-cta="nav" class="btn btn-gold nav-cta">Message Akshay</a>
 </nav>
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
 
 <!-- ======= HERO ======= -->
 <header class="hero">
@@ -1078,6 +1436,7 @@
       <span class="line">Learn <em>high-income skills</em> to monetize</span>
       <span class="line">your social media in <em>90 days.</em></span>
     </h1>
+    <div class="step-label" data-hero="3"><span class="step-num">Step 1</span> Watch how it works</div>
     <div class="lang-switch-wrap" data-hero="3">
       <div class="lang-switch" role="tablist">
         <button class="lang-btn active" onclick="switchVideo('hindi', this)" role="tab">🇮🇳 हिंदी</button>
@@ -1122,6 +1481,25 @@
         </button>
       </div>
     </div>
+
+    <!-- STEP 2: Q&A + payout video -->
+    <div class="step-label step-label-2" data-hero="4"><span class="step-num">Step 2</span> Q&amp;A — your doubts answered + my payouts</div>
+    <div class="video-frame" id="video-qa" data-hero="4">
+      <div class="vid-thumb" data-vid="fIYNccx0ouA">
+        <div class="vid-lock" id="qaLock">
+          <span class="lock-icon">🔒</span>
+          <span>Unlock Step 1 above to watch the Q&amp;A</span>
+        </div>
+        <button class="vid-poster" id="qaPoster" onclick="playVideo(this)" aria-label="Play Q&amp;A video" style="display:none;">
+          <img src="https://img.youtube.com/vi/fIYNccx0ouA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/fIYNccx0ouA/hqdefault.jpg';" alt="Watch the Q&amp;A video" loading="lazy">
+          <span class="vid-overlay">
+            <span class="play-circle">▶</span>
+            <span class="vid-label">💬 Q&amp;A + Payout Proof — Play Video</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
     <h2 class="hero-fix" data-hero="5">Let's Make Them Count.</h2>
     <p class="hero-sub" data-hero="5">
       I help students, job holders, and housewives build real online income with
@@ -1129,6 +1507,7 @@
     </p>
     <div class="hero-btns" data-hero="6">
       <a href="https://wa.me/917666791220?text=Hi!%20I%20want%20to%20get%20started" target="_blank" rel="noopener" class="btn btn-hero-wa" data-cta="hero">💬 WhatsApp to Get Started</a>
+      <a href="#why" class="btn btn-ghost">📊 Why a degree isn't enough</a>
     </div>
     <p class="cta-trust-line" data-hero="6"><b>Akshay replies personally</b> — usually within minutes · No spam, no calls</p>
     <div class="hero-stats" data-hero="7">
@@ -1145,19 +1524,208 @@
 </header>
 
 
-<!-- ======= HARSH REALITY ======= -->
-<section>
+<!-- ======= THE DEGREE REALITY (sourced data) ======= -->
+<section id="why" class="data-section">
   <div class="container">
-    <div class="reality-card reveal">
+    <div class="section-head reveal">
       <div class="eyebrow">The truth nobody talks about</div>
       <h2>Your family spent <em>₹20–25 Lakhs</em> and 4 years… for this?</h2>
-      <ul class="reality-list">
-        <li><span class="tick"></span><span>You spent <strong>₹20–25 Lakhs</strong> on a degree. Took <strong>4 years</strong> of your life. And you still can't find a job that pays <span class="hurt">₹15,000/month.</span></span></li>
-        <li><span class="tick"></span><span>Sitting at home. No income. No routine. <strong>No respect</strong> — from yourself or anyone around you. Watching the months pass.</span></li>
-        <li><span class="tick"></span><span>The ones who do get hired? <strong>93% earn under ₹15k/month.</strong> It takes over <span class="hurt">8 years</span> just to recover what your family spent.</span></li>
-        <li><span class="tick"></span><span>Out of <strong>93 Lakh graduates</strong> every year, only <strong>28 Lakh get placed.</strong> The other <span class="hurt">65 Lakh</span> are left with a certificate and nothing else.</span></li>
-      </ul>
-      <p class="reality-closer">This isn't about you not working hard enough. The system was broken before you even started. The question is — what do you do now?</p>
+      <p>A degree still has value. But it is no longer a guarantee of a job — or of a good salary. Don't take our word for it. Here's what the data says.</p>
+    </div>
+
+    <ul class="reality-list pain-list reveal">
+      <li><span class="tick"></span><span>You spent <strong>₹20–25 Lakhs</strong> on a degree. Took <strong>4 years</strong> of your life. And you still can't find a job that pays <span class="hurt">₹15,000/month.</span></span></li>
+      <li><span class="tick"></span><span>Sitting at home. No income. No routine. <strong>No respect</strong> — from yourself or anyone around you. Watching the months pass.</span></li>
+    </ul>
+
+    <div class="data-divider reveal"><span>Here's what the data says</span></div>
+
+    <div class="dgrid">
+      <article class="dcard reveal" style="--d:1">
+        <div class="dcard-kicker">Unemployment rate · Indian youth · 2022</div>
+        <h3>In India, more education means <em>more unemployment</em></h3>
+        <div class="hbars" role="img" aria-label="Unemployment rate in 2022: 3.4% for youth who cannot read or write, 29.1% for youth with a graduate degree">
+          <div class="hbar">
+            <div class="hbar-name">Youth who can't read or write</div>
+            <div class="hbar-track"><span class="hbar-fill" style="--w:11.68%" tabindex="0" data-tip="3.4%" data-tip-label="Youth who can't read or write" data-tip-key="#6b6354"></span><span class="hbar-val">3.4%</span></div>
+          </div>
+          <div class="hbar">
+            <div class="hbar-name">Youth with a graduate degree</div>
+            <div class="hbar-track"><span class="hbar-fill hbar-fill--focus" style="--w:100%" tabindex="0" data-tip="29.1%" data-tip-label="Youth with a graduate degree"></span><span class="hbar-val">29.1%</span></div>
+          </div>
+        </div>
+        <div class="dcard-callout"><span class="num">~9×</span>Young graduates are nearly <strong>9 times more likely to be jobless</strong> than young people who can't read or write.</div>
+        <p class="dsrc">Source: ILO &amp; IHD, India Employment Report 2024 <a class="src" href="#src-1">[1]</a></p>
+      </article>
+
+      <article class="dcard reveal" style="--d:2">
+        <div class="dcard-kicker">IT fresher starting salary · per year</div>
+        <h3>Fresher salaries have <em>barely moved</em> since 2007</h3>
+        <div class="vbars" role="img" aria-label="IT fresher starting pay: 3.16 lakh rupees per year in 2007, 3.36 lakh rupees per year in 2026">
+          <span class="vbar-delta">+6% in 19 years</span>
+          <div class="vbar">
+            <span class="vbar-val">₹3.16L</span>
+            <span class="vbar-col" style="--h:94%" tabindex="0" data-tip="₹3.16 lakh / year" data-tip-label="IT fresher pay · 2007" data-tip-key="#6b6354"></span>
+            <span class="vbar-x">2007</span>
+          </div>
+          <div class="vbar">
+            <span class="vbar-val">₹3.36L</span>
+            <span class="vbar-col vbar-col--focus" style="--h:100%" tabindex="0" data-tip="₹3.36 lakh / year" data-tip-label="IT fresher pay · 2026"></span>
+            <span class="vbar-x">2026</span>
+          </div>
+        </div>
+        <div class="dcard-callout">Meanwhile rent, fees, food and fuel all kept getting costlier. <strong>After inflation, that's a pay cut.</strong></div>
+        <p class="dsrc">Source: Business Today, Feb 2026 <a class="src" href="#src-2">[2]</a></p>
+      </article>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-tile reveal" style="--d:1"><span class="num">65.7%</span><p>of India's unemployed youth have <strong>at least a secondary education</strong> — up from 54.2% in 2000. <a class="src" href="#src-1">[1]</a></p></div>
+      <div class="stat-tile reveal" style="--d:2"><span class="num">~45%</span><p>of Indian graduates were <strong>not rated job-ready</strong> in 2025 — only 54.8% made the cut. <a class="src" href="#src-3">[3]</a></p></div>
+    </div>
+
+    <p class="data-closer reveal">This isn't about you not working hard enough. The system was built for a world that no longer exists. <strong>A degree is one option — not the only one.</strong></p>
+  </div>
+</section>
+
+<!-- ======= ONE SALARY ISN'T ENOUGH ======= -->
+<section id="salary-trap" class="data-section data-section--alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The salary trap</div>
+      <h2>Even with a job, <em>one salary</em> isn't enough anymore.</h2>
+      <p>Prices rise every year. Salaries don't keep up. And one layoff email can take your only income to zero — overnight.</p>
+    </div>
+
+    <div class="trap-grid">
+      <article class="dcard reveal" style="--d:1">
+        <div class="dcard-kicker">Average real monthly earnings · salaried workers · after inflation</div>
+        <h3>Salaries are <em>shrinking</em>, not growing</h3>
+        <svg class="line-chart" viewBox="0 0 340 172" role="img" aria-label="Average real monthly earnings of salaried workers in India: 12,100 rupees in 2012, 11,155 rupees in 2019, 10,925 rupees in 2022">
+          <line class="lc-grid" x1="44" y1="51" x2="318" y2="51"/>
+          <line class="lc-grid" x1="44" y1="105" x2="318" y2="105"/>
+          <text class="lc-tick" x="38" y="55" text-anchor="end">₹12k</text>
+          <text class="lc-tick" x="38" y="109" text-anchor="end">₹11k</text>
+          <line class="lc-axis" x1="44" y1="132" x2="318" y2="132"/>
+          <line class="lc-cross" id="lcCross" x1="44" y1="24" x2="44" y2="132"/>
+          <path class="lc-line" d="M44,45.6 L235.8,96.6 L318,109"/>
+          <circle class="lc-dot" cx="44" cy="45.6" r="4.5"/>
+          <circle class="lc-dot" cx="235.8" cy="96.6" r="4.5"/>
+          <circle class="lc-dot" cx="318" cy="109" r="4.5"/>
+          <text class="lc-val" x="54" y="36">₹12,100</text>
+          <text class="lc-val" x="318" y="94" text-anchor="end">₹10,925</text>
+          <text class="lc-tick" x="44" y="154" text-anchor="middle">2012</text>
+          <text class="lc-tick" x="235.8" y="154" text-anchor="middle">2019</text>
+          <text class="lc-tick" x="318" y="154" text-anchor="middle">2022</text>
+          <rect class="lc-hit" x="0" y="0" width="140" height="172" data-x="44" tabindex="0" data-tip="₹12,100 / month" data-tip-label="2012 · after inflation"/>
+          <rect class="lc-hit" x="140" y="0" width="137" height="172" data-x="235.8" tabindex="0" data-tip="₹11,155 / month" data-tip-label="2019 · after inflation"/>
+          <rect class="lc-hit" x="277" y="0" width="63" height="172" data-x="318" tabindex="0" data-tip="₹10,925 / month" data-tip-label="2022 · after inflation"/>
+        </svg>
+        <div class="dcard-callout"><span class="num">−9.7%</span>in a decade. Same kind of job, <strong>less money</strong> in real terms.</div>
+        <p class="dsrc">Source: ILO &amp; IHD, India Employment Report 2024 <a class="src" href="#src-1">[1]</a></p>
+      </article>
+      <div class="mini-stats">
+        <div class="stat-tile reveal" style="--d:2"><span class="num">13%</span><p>Estimated rise in <strong>medical costs</strong> in India in 2025 — about 3× general inflation (4.2%). <a class="src" href="#src-4">[4]</a></p></div>
+        <div class="stat-tile reveal" style="--d:3"><span class="num">5.1%</span><p>Household net financial <strong>savings</strong> as a share of GDP in FY23 — the lowest in nearly 50 years, while borrowing jumped. <a class="src" href="#src-5">[5]</a></p></div>
+        <div class="stat-tile reveal" style="--d:4"><span class="num">1.5 lakh+</span><p>Tech employees <strong>laid off</strong> worldwide in 2024 alone. Even "safe" jobs aren't safe. <a class="src" href="#src-6">[6]</a></p></div>
+      </div>
+    </div>
+
+    <div class="stress reveal" id="stressTest">
+      <div class="stress-head">
+        <h3>⚡ Stress test: what if you lose your job tomorrow?</h3>
+        <button type="button" class="btn btn-gold stress-btn" id="stressBtn" aria-pressed="false" aria-controls="stressTest">⚡ Simulate a job loss</button>
+      </div>
+      <div class="stress-grid">
+        <div class="stress-card stress-card--one">
+          <div class="stress-title">Only a salary</div>
+          <div class="stack" role="img" aria-label="Salary 25,000 rupees per month, no other income">
+            <span class="seg seg--salary" style="--b:55.56%" data-label="Salary ₹25k" tabindex="0" data-tip="₹25,000 / month" data-tip-label="Salary" data-tip-key="#6b6354"></span>
+          </div>
+          <div class="stress-total"><span class="num" data-total="25000" data-salary="25000">₹25,000</span><span class="per">/month</span></div>
+          <p class="stress-verdict" aria-live="polite" data-ok="One income. One point of failure." data-hit="⚠️ Back to ₹0. Savings start draining from day one.">One income. One point of failure.</p>
+        </div>
+        <div class="stress-card stress-card--multi">
+          <div class="stress-title">Salary + 3 skill-based streams</div>
+          <div class="stack" role="img" aria-label="Salary 25,000, clients 12,000, affiliate 5,000 and brand deals 3,000 rupees per month">
+            <span class="seg seg--salary" style="--b:55.56%" data-label="Salary ₹25k" tabindex="0" data-tip="₹25,000 / month" data-tip-label="Salary" data-tip-key="#6b6354"></span>
+            <span class="seg seg--skill" style="--b:26.67%" data-label="Clients ₹12k" tabindex="0" data-tip="₹12,000 / month" data-tip-label="Client work"></span>
+            <span class="seg seg--skill" style="--b:11.11%" data-label="Affiliate ₹5k" tabindex="0" data-tip="₹5,000 / month" data-tip-label="Affiliate income"></span>
+            <span class="seg seg--skill" style="--b:6.67%" data-label="Brand ₹3k" tabindex="0" data-tip="₹3,000 / month" data-tip-label="Brand deals"></span>
+          </div>
+          <div class="stress-total"><span class="num" data-total="45000" data-salary="25000">₹45,000</span><span class="per">/month</span></div>
+          <p class="stress-verdict" aria-live="polite" data-ok="Four incomes. Losing one won't break you." data-hit="✅ Still earning ₹20,000/month while you find the next job.">Four incomes. Losing one won't break you.</p>
+          <p class="stress-breakdown">Clients ₹12,000 · Affiliate ₹5,000 · Brand deals ₹3,000</p>
+        </div>
+      </div>
+      <div class="stress-foot">
+        <div class="viz-legend"><span><i style="background:#6b6354"></i>Salary</span><span><i style="background:#b08c3a"></i>Skill-based income</span></div>
+        <p class="stress-note">Example figures, for illustration only.</p>
+      </div>
+    </div>
+
+    <p class="data-closer reveal">The rule is simple: <strong>never depend on a single source of income.</strong> You don't have to quit your job — just stop relying on it alone.</p>
+  </div>
+</section>
+
+<!-- ======= THE OPPORTUNITY + INCOME STREAMS ======= -->
+<section id="opportunity" class="data-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The opportunity</div>
+      <h2>While jobs shrink, <em>skill-based income</em> is booming.</h2>
+      <p>Businesses now pay for skills, not certificates — and more and more of that money is moving online.</p>
+    </div>
+
+    <div class="dgrid">
+      <article class="dcard reveal" style="--d:1">
+        <div class="dcard-kicker">Gig &amp; platform workers in India</div>
+        <h3>India's gig workforce is set to <em>triple</em></h3>
+        <div class="hbars" role="img" aria-label="77 lakh gig workers in 2020-21, projected to reach 2.35 crore by 2029-30">
+          <div class="hbar">
+            <div class="hbar-name">2020–21</div>
+            <div class="hbar-track"><span class="hbar-fill" style="--w:32.77%" tabindex="0" data-tip="77 lakh workers" data-tip-label="Gig workforce · 2020–21" data-tip-key="#6b6354"></span><span class="hbar-val">77 lakh</span></div>
+          </div>
+          <div class="hbar">
+            <div class="hbar-name">2029–30 (projected)</div>
+            <div class="hbar-track"><span class="hbar-fill hbar-fill--focus" style="--w:100%" tabindex="0" data-tip="2.35 crore workers" data-tip-label="Gig workforce · 2029–30 (projected)"></span><span class="hbar-val">2.35 crore</span></div>
+          </div>
+        </div>
+        <div class="dcard-callout"><span class="num">3×</span>more people earning from <strong>skills and platforms</strong> — not just fixed salaries.</div>
+        <p class="dsrc">Source: NITI Aayog, India's Booming Gig and Platform Economy (2022) <a class="src" href="#src-7">[7]</a></p>
+      </article>
+
+      <article class="dcard reveal" style="--d:2">
+        <div class="dcard-kicker">India's creator economy · consumer spending influenced</div>
+        <h3>Creators already shape <em>$350–400 billion</em> of spending</h3>
+        <div class="cv">
+          <div class="cv-item"><span class="num">$350–400B</span><span>Influenced today</span></div>
+          <span class="cv-arrow" aria-hidden="true">→</span>
+          <div class="cv-item cv-item--next"><span class="num">$1 trillion+</span><span>Expected by 2030</span></div>
+        </div>
+        <div class="dots-wrap">
+          <div class="dots" role="img" aria-label="About 1 in 10 creators monetize effectively">
+            <i class="on" tabindex="0" data-tip="~1 in 10" data-tip-label="Creators who monetize effectively"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="dots-key">● = 1 in 10 creators</span>
+        </div>
+        <div class="dcard-callout">But only <strong>about 1 in 10 creators</strong> earns well from it. The difference isn't followers — <strong>it's skills.</strong></div>
+        <p class="dsrc">Source: BCG, From Content to Commerce (2025) <a class="src" href="#src-8">[8]</a></p>
+      </article>
+    </div>
+
+    <div class="streams reveal">
+      <h3 class="streams-title">How <em>one skill</em> becomes multiple income streams</h3>
+      <div class="streams-hub">
+        <div class="hub-node"><span class="hub-icon" aria-hidden="true">🎯</span><b>One high-income skill</b><small>Video editing · Instagram marketing · Ads · AI tools · Design</small></div>
+      </div>
+      <div class="streams-grid">
+        <div class="stream"><span class="s-ico" aria-hidden="true">💼</span><b>Client work</b><p>Businesses pay you every month for your service.</p></div>
+        <div class="stream"><span class="s-ico" aria-hidden="true">🔗</span><b>Affiliate income</b><p>Earn commission by recommending products you trust.</p></div>
+        <div class="stream"><span class="s-ico" aria-hidden="true">📱</span><b>Your own social media</b><p>Grow an audience and monetize it with brand deals.</p></div>
+        <div class="stream stream--alt"><span class="s-ico" aria-hidden="true">🏢</span><b>Or a skill-based job</b><p>Apply through the career portal inside your dashboard.</p></div>
+      </div>
+      <p class="streams-foot">That's exactly how Akshay built his first <strong>₹7 Lakhs</strong> — clients + affiliate. <a href="#about">See his story →</a></p>
     </div>
   </div>
 </section>
@@ -1174,13 +1742,13 @@
         <h3>Traditional Degree</h3>
         <div class="compare-row"><strong>Investment</strong><span>₹15–25 Lakhs</span></div>
         <div class="compare-row"><strong>Time</strong><span>4 years + 1+ year job hunting</span></div>
-        <div class="compare-row"><strong>Job Reality</strong><span>44% don't get any job</span></div>
+        <div class="compare-row"><strong>Job Reality</strong><span>29.1% of young graduates jobless <a class="src" href="#src-1">[1]</a></span></div>
         <div class="compare-row"><strong>First Income</strong><span>4–5 years, if lucky</span></div>
         <div class="compare-row"><strong>Monthly Salary</strong><span>₹12k–₹20k (underemployed)</span></div>
       </div>
       <div class="compare-card compare-card--new reveal" style="--d:2">
         <h3>Akshay's 90-Day System</h3>
-        <div class="compare-row"><strong>Investment</strong><span>₹5k–₹15k</span></div>
+        <div class="compare-row"><strong>Investment</strong><span>₹14,999–₹26,999 (one-time)</span></div>
         <div class="compare-row"><strong>Time</strong><span>90 days</span></div>
         <div class="compare-row"><strong>First Client</strong><span>Week 2–3</span></div>
         <div class="compare-row"><strong>First Income</strong><span>₹5k–₹10k by Day 14–21</span></div>
@@ -1230,6 +1798,14 @@
           <div class="m-item"><p>I spent <strong>2 years figuring it out alone</strong> — making mistakes, learning the hard way, wasting time and money. But eventually, I built a system that worked.</p></div>
           <div class="m-item"><p>I earned <strong>₹7 Lakhs in that year</strong>: ₹5 Lakhs from real clients and ₹2 Lakhs from affiliate marketing. <strong>Now, I'm consistently making ₹1 Lakh per month</strong> using the exact same system.</p></div>
         </div>
+        <div class="income-mix">
+          <div class="im-head"><span>My Year 1 income: <b>2 streams</b>, not 1</span><span class="num">₹7L</span></div>
+          <div class="im-bar" role="img" aria-label="Year 1 income: 5 lakh rupees from clients (71%) and 2 lakh rupees from affiliate marketing (29%)">
+            <span class="im-seg im-seg--a" style="width:71.43%" tabindex="0" data-tip="₹5,00,000 · 71%" data-tip-label="Clients">₹5L</span>
+            <span class="im-seg im-seg--b" style="width:28.57%" tabindex="0" data-tip="₹2,00,000 · 29%" data-tip-label="Affiliate marketing" data-tip-key="#2a9d8f">₹2L</span>
+          </div>
+          <div class="viz-legend"><span><i style="background:#b08c3a"></i>Clients</span><span><i style="background:#2a9d8f"></i>Affiliate marketing</span></div>
+        </div>
         <blockquote class="mentor-quote">That's when it hit me: I don't want others to struggle for 2 years like I did.</blockquote>
         <p>So I built this program to compress my 2-year journey into <strong>90 days</strong>. Everything I learned — the skills, the systems, the strategies, the mindset shifts — it's all here.</p>
         <p>This is a proven roadmap. I've walked it. <strong>500+ students</strong> have walked it. Now it's your turn.</p>
@@ -1244,7 +1820,7 @@
 
 
 <!-- ======= TESTIMONIALS (REAL PROOF) ======= -->
-<section>
+<section id="proof">
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">Real proof, straight from the community</div>
@@ -1289,6 +1865,23 @@
         <div class="t2-foot"><span class="t2-verified">✓ Verified student</span><a class="t2-orig" href="testimonial-vaishali.jpg" target="_blank" rel="noopener">View original post →</a></div>
       </div>
     </div>
+    <div class="shots reveal">
+      <div class="shots-head"><span class="dot"></span> The original posts — unedited</div>
+      <div class="shots-grid">
+        <button type="button" class="shot" data-full="testimonial-shivendra.jpg">
+          <img src="testimonial-shivendra.jpg" alt="Shivendra Sahu's community post about his first ₹10,000 earning after 12th" loading="lazy" width="475" height="752">
+          <span class="shot-cap">Shivendra Sahu<small>₹10,000 first income · 🔍 Tap to view</small></span>
+        </button>
+        <button type="button" class="shot" data-full="testimonial-sanjay.jpg">
+          <img src="testimonial-sanjay.jpg" alt="Sanjay's community post about making ₹10,000 on his first day back at work" loading="lazy" width="468" height="747">
+          <span class="shot-cap">Sanjay<small>₹10,000 on day one · 🔍 Tap to view</small></span>
+        </button>
+        <button type="button" class="shot" data-full="testimonial-vaishali.jpg">
+          <img src="testimonial-vaishali.jpg" alt="Vaishali Patil's community post about her ₹11,000 earnings as a mother of three" loading="lazy" width="475" height="886">
+          <span class="shot-cap">Vaishali Patil<small>₹11,000 all-time · 🔍 Tap to view</small></span>
+        </button>
+      </div>
+    </div>
     <p class="proof-note">Want more? <a href="https://www.instagram.com/biz.testimonies?igsh=aTZ3dGp4bHRoYTI0" target="_blank" rel="noopener">See the full proof wall on Instagram →</a></p>
   </div>
 </section>
@@ -1317,7 +1910,7 @@
         <ul>
           <li>Reach out using done-for-you templates</li>
           <li>Close your first deal by Day 10–14</li>
-          <li>Receive first ₹5k–₹10k payment — investment already recovered</li>
+          <li>Receive first ₹5k–₹10k payment — on your way to recovering your investment</li>
         </ul>
       </div>
       <div class="tl-step reveal">
@@ -1453,6 +2046,43 @@
 </section>
 
 
+<!-- ======= INCOME CALCULATOR ======= -->
+<section id="calculator">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Do the math</div>
+      <h2>How many clients do <em>you</em> need?</h2>
+      <p>Move the sliders. See what a few clients can add up to — and how quickly your bundle can pay for itself.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-inputs">
+        <div class="calc-field">
+          <label class="calc-lbl" for="feeIn">I charge each client <small>(per month)</small></label>
+          <output class="calc-val num" id="feeOut" for="feeIn">₹10,000</output>
+          <input type="range" id="feeIn" min="3000" max="30000" step="500" value="10000">
+          <span class="calc-scale"><span>₹3,000</span><span>₹30,000</span></span>
+        </div>
+        <div class="calc-field">
+          <label class="calc-lbl" for="cliIn">Number of clients</label>
+          <output class="calc-val num" id="cliOut" for="cliIn">3</output>
+          <input type="range" id="cliIn" min="1" max="10" step="1" value="3">
+          <span class="calc-scale"><span>1</span><span>10</span></span>
+        </div>
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <div class="calc-big"><span class="calc-k">Your monthly income</span><span class="num" id="calcMonth">₹30,000</span></div>
+        <div class="calc-rows">
+          <div><span>Per year</span><b class="num" id="calcYear">₹3,60,000</b></div>
+          <div><span>vs. an IT fresher's salary (₹28,000/mo) <a class="src" href="#src-2">[2]</a></span><b class="num" id="calcVs">1.1×</b></div>
+          <div><span>Finance Mastery (₹18,999) covered by</span><b class="num" id="calcRoi">2 client payments</b></div>
+        </div>
+        <a href="https://wa.me/917666791220?text=Hi%20Akshay!%20I%20tried%20the%20income%20calculator.%20Which%20skill%20should%20I%20start%20with%3F" target="_blank" rel="noopener" data-cta="calculator" class="btn btn-gold calc-cta">💬 Ask Akshay which skill fits you</a>
+        <p class="calc-note">A calculator, not a promise. Real results depend on your skill, effort and the clients you land.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======= WHO THIS IS NOT FOR ======= -->
 <section>
   <div class="container">
@@ -1473,43 +2103,100 @@
 <section class="offer-section" id="offer">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">The offer</div>
-      <h2>Finance Mastery <em>Bundle</em></h2>
-      <p>Limited seats per batch. Akshay reviews each application — apply before this batch closes.</p>
+      <div class="eyebrow">Business bundles</div>
+      <h2>Choose your <em>bundle</em></h2>
+      <p>Every higher bundle includes the ones below it — free. Limited seats per batch, and Akshay reviews each application personally.</p>
     </div>
-    <div class="offer-card reveal">
-      <span class="offer-badge">⭐ Most Popular · Complete Business Starter</span>
-      <h3>Finance Mastery</h3>
-      <p class="offer-tagline">Complete Business Starter Package</p>
-      <div class="income-box">
-        <div><div class="lbl">💰 Income Potential</div><div class="val">₹50k – ₹1 Lakh+/mo</div></div>
-        <div><div class="lbl">⏱️ Time Required</div><div class="val">~2–3 hours/day</div></div>
-        <div class="income-note">Results depend on implementation, skill development, and consistency.</div>
+    <div class="urgency-strip reveal">
+      <span class="dot"></span>
+      <span><b>Launch discount is live</b> — up to 32% off the website price. Only <b>12 seats per batch</b>; the discount can close without notice.</span>
+    </div>
+    <div class="pkg-grid">
+    <div class="offer-card pkg-card reveal">
+      <span class="offer-badge">🚀 Starter</span>
+      <h3>Influence Mastery</h3>
+      <p class="offer-tagline">Bundle 1 · Build your personal brand</p>
+      <div class="pkg-pricing">
+        <div class="pkg-was"><span class="pkg-was-lbl">Website price</span><s>₹20,000</s></div>
+        <div class="pkg-now"><span class="cur">₹</span>14,999</div>
+        <span class="pkg-save">Save ₹5,001 · 25% off</span>
       </div>
       <ul class="offer-features">
-        <li>Access to all 34+ high-income skills</li>
-        <li>Choose your own starting skill</li>
-        <li>Daily video lessons (Week 1–4)</li>
-        <li>Live group coaching (2x per week)</li>
-        <li>1-on-1 mentorship (once per week)</li>
-        <li>Real client assignments</li>
-        <li>Income proof training</li>
-        <li>Lifetime access to updates</li>
+        <li>Instagram growth &amp; content strategy</li>
+        <li>Personal branding on social media</li>
+        <li>Content creation &amp; video editing basics</li>
+        <li>Monetize your social media audience</li>
+        <li>Step-by-step video lessons</li>
       </ul>
-      <div class="bonus-box">
-        <div class="lbl">🎁 Plus you get</div>
-        <div>✦ Done-for-you client outreach templates</div>
-        <div>✦ Case studies from ₹5k to ₹1L earners</div>
-        <div>✦ Private community of 500+ students</div>
-        <div>✦ We send you 5 ready clients in 90 days</div>
-      </div>
-      <div class="seats-note"><span class="dot"></span> Akshay reviews each application personally — limited to 12 per batch.</div>
       <div class="offer-ctas">
-        <a href="https://wa.me/917666791220?text=Hi!%20I%20want%20to%20apply%20for%20the%20next%20Finance%20Mastery%20batch." target="_blank" rel="noopener" data-cta="offer" class="btn btn-gold">🚀 Apply for Next Batch</a>
+        <a href="https://wa.me/917666791220?text=Hi%20Akshay!%20I%20want%20the%20Influence%20Mastery%20bundle.%20Is%20the%20discount%20still%20available%3F" target="_blank" rel="noopener" data-cta="offer" data-pkg="Influence Mastery" class="btn btn-outline-gold">🔓 Check discount availability</a>
       </div>
-      <p class="cta-trust-line" style="text-align:center;"><b>Akshay replies personally</b> — usually within minutes · No spam, no calls</p>
+      <p class="pkg-cta-note">Tap to ask Akshay on WhatsApp if the Influence Mastery discount / coupon is still open.</p>
     </div>
-    <p class="compliance-note">This is a skill-based education platform. Income is not guaranteed and depends on individual effort, skill development, and market conditions.</p>
+    <div class="offer-card pkg-card pkg-featured reveal">
+      <span class="offer-badge">⭐ Most Popular</span>
+      <h3>Finance Mastery</h3>
+      <p class="offer-tagline">Bundle 2 · Complete Business Starter</p>
+      <div class="pkg-pricing">
+        <div class="pkg-was"><span class="pkg-was-lbl">Website price</span><s>₹26,999</s></div>
+        <div class="pkg-now"><span class="cur">₹</span>18,999</div>
+        <span class="pkg-save">Save ₹8,000 · 30% off</span>
+      </div>
+      <ul class="offer-features">
+        <li><b>All 34+ high-income skill courses</b></li>
+        <li><b>1-on-1 mentorship with Akshay</b> (worth ₹10,000) — FREE</li>
+        <li><b>5 clients to work with</b> in the next 90 days</li>
+        <li>Choose your own starting skill</li>
+        <li>Live group coaching (2x per week)</li>
+        <li>Real client assignments + income proof training</li>
+        <li>Done-for-you client outreach templates</li>
+      </ul>
+      <div class="pkg-free">
+        <div class="lbl">🎁 Free with this bundle</div>
+        <div>✦ Influence Mastery (worth ₹20,000)</div>
+        <div>✦ Mentorship with Akshay (worth ₹10,000)</div>
+      </div>
+      <div class="pkg-value">Total value <s>₹56,999</s> — you pay just <b>₹18,999</b></div>
+      <div class="offer-ctas">
+        <a href="https://wa.me/917666791220?text=Hi%20Akshay!%20I%20want%20the%20Finance%20Mastery%20bundle.%20Is%20the%20discount%20still%20available%3F" target="_blank" rel="noopener" data-cta="offer" data-pkg="Finance Mastery" class="btn btn-gold">🔓 Check discount availability</a>
+      </div>
+      <p class="pkg-cta-note">Tap to ask Akshay on WhatsApp if the Finance Mastery discount / coupon is still open.</p>
+    </div>
+    <div class="offer-card pkg-card reveal">
+      <span class="offer-badge">👑 All-Inclusive</span>
+      <h3>Business Mastery</h3>
+      <p class="offer-tagline">Bundle 3 · The complete package</p>
+      <div class="pkg-pricing">
+        <div class="pkg-was"><span class="pkg-was-lbl">Website price</span><s>₹39,999</s></div>
+        <div class="pkg-now"><span class="cur">₹</span>26,999</div>
+        <span class="pkg-save">Save ₹13,000 · 32% off</span>
+      </div>
+      <ul class="offer-features">
+        <li><b>Everything in Finance Mastery</b></li>
+        <li><b>Private community access</b></li>
+        <li><b>Lifetime membership</b> — all future updates &amp; courses</li>
+        <li>All 34+ skill courses + 1-on-1 mentorship</li>
+        <li>5 clients to work with in the next 90 days</li>
+      </ul>
+      <div class="pkg-free">
+        <div class="lbl">🎁 Free with this bundle</div>
+        <div>✦ Finance Mastery (worth ₹26,999)</div>
+        <div>✦ Influence Mastery (worth ₹20,000)</div>
+      </div>
+      <div class="pkg-value">Total value <s>₹86,998</s> — you pay just <b>₹26,999</b></div>
+      <div class="offer-ctas">
+        <a href="https://wa.me/917666791220?text=Hi%20Akshay!%20I%20want%20the%20Business%20Mastery%20bundle.%20Is%20the%20discount%20still%20available%3F" target="_blank" rel="noopener" data-cta="offer" data-pkg="Business Mastery" class="btn btn-outline-gold">🔓 Check discount availability</a>
+      </div>
+      <p class="pkg-cta-note">Tap to ask Akshay on WhatsApp if the Business Mastery discount / coupon is still open.</p>
+    </div>
+    </div>
+
+    <div class="pkg-trust">
+      <div>🔒 One-time payment · no monthly fees</div>
+      <div>👤 Akshay reviews every application</div>
+      <div>💬 Replies personally on WhatsApp</div>
+    </div>
+    <p class="compliance-note">This is a skill-based education platform. Income is not guaranteed and depends on individual effort, skill development, and market conditions. Client opportunities depend on your participation and completed training.</p>
   </div>
 </section>
 
@@ -1530,16 +2217,32 @@
         <div class="faq-a">Zero required. Our students are school students, college students, housewives, job holders earning ₹15k/month, and completely unemployed people. The only requirement: you need 2–3 hours daily and willingness to take action. If you can use WhatsApp and Instagram, you can do this.</div>
       </div>
       <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Can I do this alongside my job or college?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a">Yes — that's how most people start. You need about 2–3 hours a day, before or after work or classes. You don't have to quit anything: start by adding a <b>second income</b> next to the one you already have.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Do I need a laptop?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a">No. You can start with just your smartphone — no fancy setup needed. If you can use WhatsApp and Instagram, you can do this.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Is a degree useless then?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a">Not at all. A degree can still open doors — but on its own it's no longer a guarantee. In 2022, <b>29.1% of young graduates in India were unemployed</b> (ILO). The smartest move today is a degree <i>plus</i> a high-income skill — or skill-first, if college isn't the right path for you.</div>
+      </div>
+      <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)"><span>Is this MLM or a pyramid scheme?</span><span class="faq-arrow">+</span></button>
         <div class="faq-a">100% No. You earn money in two ways: (1) Sell your learned skills as services to real clients, and (2) Share affiliate digital products and earn commission when people buy. No one is forced to recruit anyone. Your money comes from real customers and real skills — not from building a downline. This is legal in every country.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)"><span>What if this doesn't work for me?</span><span class="faq-arrow">+</span></button>
-        <div class="faq-a">Join the 90-Day Challenge and we personally send you 5 ready-to-close clients. You come in, you learn the skills, and we make sure you're already profitable before the 90 days are up. It's a win-win — no risk, just results.</div>
+        <div class="faq-a">With <b>Finance Mastery</b> and <b>Business Mastery</b>, we send you <b>5 clients to work with in your first 90 days</b>. You learn the skill, and we put real work in front of you — so you're never stuck wondering where your first client will come from.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Which bundle should I choose?</span><span class="faq-arrow">+</span></button>
+        <div class="faq-a"><b>Influence Mastery (₹14,999)</b> — if you want to start by growing and monetizing your social media. <b>Finance Mastery (₹18,999)</b> — our most popular: all 34+ courses, 1-on-1 mentorship (worth ₹10,000) and 5 clients to work with in 90 days, with Influence Mastery included free. <b>Business Mastery (₹26,999)</b> — everything, plus private community access and lifetime membership. Not sure? Message Akshay and he'll suggest the right one for you.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)"><span>How much does it actually cost?</span><span class="faq-arrow">+</span></button>
-        <div class="faq-a">One-time investment of ₹5k–₹15k. Most students make back their full investment by Week 2–3. Everything after that is pure profit. Compare that to college: ₹3–5 Lakhs + 4 years. Which would you choose?</div>
+        <div class="faq-a">One-time investment: Influence Mastery ₹14,999, Finance Mastery ₹18,999 (most popular), or Business Mastery ₹26,999 — each at a discount on the website price. Most students work towards recovering it once they start landing clients. Compare that to college: ₹3–5 Lakhs + 4 years. Which would you choose?</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)"><span>How is this different from other online courses?</span><span class="faq-arrow">+</span></button>
@@ -1567,8 +2270,27 @@
 <footer>
   <div class="footer-name">Akshay Potnis | Business Mentor</div>
   <p class="footer-copy">© 2026 All Rights Reserved &nbsp;·&nbsp; WhatsApp: <a href="https://wa.me/917666791220" class="footer-wa">+91 7666791220</a></p>
+  <div class="sources" id="sources">
+    <div class="sources-title">Sources for the data on this page</div>
+    <ol>
+      <li id="src-1">ILO &amp; Institute for Human Development — <a href="https://www.ilo.org/publications/india-employment-report-2024-youth-employment-education-and-skills" target="_blank" rel="noopener">India Employment Report 2024</a> (Mar 2024). Real-earnings figures as reported by <a href="https://www.downtoearth.org.in/governance/for-a-decade-earnings-of-regular-salaried-self-employed-indians-have-been-declining-ilo-95290" target="_blank" rel="noopener">Down To Earth</a>.</li>
+      <li id="src-2">Business Today — <a href="https://www.businesstoday.in/latest/trends/story/rs-316-lpa-in-2007-rs-336-lpa-in-2026-indias-it-fresher-pay-freezes-even-as-revenues-double-515211-2026-02-09" target="_blank" rel="noopener">“Rs 3.16 LPA in 2007, Rs 3.36 LPA in 2026: India's IT fresher pay freezes”</a> (Feb 2026).</li>
+      <li id="src-3">Wheebox, CII &amp; AICTE — India Skills Report 2025, via <a href="https://www.business-standard.com/india-news/employability-among-indian-graduates-improves-to-54-81-wheebox-report-124121001152_1.html" target="_blank" rel="noopener">Business Standard</a> (Dec 2024).</li>
+      <li id="src-4">Aon — <a href="https://www.aon.com/apac/in-the-press/asia-newsroom/2025/india-outpaces-global-average-with-2026-medical-trend-at-11-5-percent-aon-reports" target="_blank" rel="noopener">Global Medical Trend Rates, India</a> (2025).</li>
+      <li id="src-5">Reserve Bank of India data, via <a href="https://www.business-standard.com/finance/news/household-savings-fall-to-decades-low-borrowing-rises-rbi-data-123092000356_1.html" target="_blank" rel="noopener">Business Standard</a> (Sep 2023).</li>
+      <li id="src-6"><a href="https://layoffs.fyi/" target="_blank" rel="noopener">Layoffs.fyi</a> tech layoffs tracker — 2024 total: 1,51,484 employees.</li>
+      <li id="src-7">NITI Aayog — <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1837277" target="_blank" rel="noopener">India's Booming Gig and Platform Economy</a> (Jun 2022).</li>
+      <li id="src-8">Boston Consulting Group — <a href="https://www.bcg.com/publications/2025/india-from-content-to-commerce-mapping-indias-creator-economy" target="_blank" rel="noopener">From Content to Commerce: Mapping India's Creator Economy</a> (2025).</li>
+    </ol>
+  </div>
   <p class="disclaimer"><strong>Disclaimer:</strong> Results may vary. The testimonials shown represent exceptional results and do not guarantee you will achieve the same outcome. Your results depend on effort, consistency, skill development, and market conditions. This is a skill-based education platform, not an investment or employment guarantee.</p>
 </footer>
+
+<!-- ======= PROOF LIGHTBOX ======= -->
+<dialog class="lightbox" id="lightbox" aria-label="Original post">
+  <button type="button" class="lb-close" aria-label="Close">✕</button>
+  <img id="lightboxImg" alt="">
+</dialog>
 
 <!-- ======= FLOATING WHATSAPP ======= -->
 <a href="https://wa.me/917666791220?text=Hi%20Akshay!%20I%20have%20a%20question." target="_blank" rel="noopener" class="float-wa" data-cta="float" aria-label="Chat on WhatsApp">
@@ -1636,6 +2358,8 @@
     unlocked = true;
     document.getElementById('vidGate').classList.add('hidden');
     showActiveThumb();
+    document.getElementById('qaLock').style.display = 'none';
+    document.getElementById('qaPoster').style.display = 'block';
   }
 
   // Returning visitor? Skip the form.
@@ -1698,7 +2422,9 @@
   function personalizeWA(lead) {
     const msg = encodeURIComponent('Hi Akshay! I\'m ' + lead.name + ' (' + lead.occ + '). I watched the video and I want to know more.');
     document.querySelectorAll('a[href*="wa.me/917666791220"]').forEach(a => {
-      a.href = 'https://wa.me/917666791220?text=' + msg;
+      a.href = a.dataset.pkg
+        ? 'https://wa.me/917666791220?text=' + encodeURIComponent('Hi Akshay! I\'m ' + lead.name + ' (' + lead.occ + '). I want to apply for the next ' + a.dataset.pkg + ' batch.')
+        : 'https://wa.me/917666791220?text=' + msg;
     });
   }
 
@@ -1774,6 +2500,149 @@
       if (typeof fbq === 'function') fbq('trackCustom', 'WhatsAppClick', { cta_location: loc });
     });
   });
+  // ================= v3 · data story interactions =================
+  (function () {
+    // Reading progress bar
+    const readBar = document.getElementById('readBar');
+    function updateRead() {
+      if (!readBar) return;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      readBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', updateRead, { passive: true });
+    window.addEventListener('resize', updateRead);
+    updateRead();
+
+    // Chart tooltips: enhance only, every value is also printed on the page
+    const tip = document.createElement('div');
+    tip.className = 'viz-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    const tipVal = document.createElement('b');
+    const tipRow = document.createElement('span');
+    const tipKey = document.createElement('i');
+    const tipLbl = document.createElement('em');
+    tipLbl.style.fontStyle = 'normal';
+    tipRow.append(tipKey, tipLbl);
+    tip.append(tipVal, tipRow);
+    document.body.appendChild(tip);
+    function placeTip(x, y) {
+      const w = tip.offsetWidth, hgt = tip.offsetHeight;
+      let left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8);
+      let top = y - hgt - 14;
+      if (top < 8) top = y + 18;
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    }
+    function showTip(el, x, y) {
+      tipVal.textContent = el.dataset.tip || '';
+      tipLbl.textContent = el.dataset.tipLabel || '';
+      tip.style.setProperty('--k', el.dataset.tipKey || '#b08c3a');
+      tip.classList.add('show');
+      placeTip(x, y);
+    }
+    function hideTip() { tip.classList.remove('show'); }
+    document.querySelectorAll('[data-tip]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) { showTip(el, e.clientX, e.clientY); });
+      el.addEventListener('pointerdown', function (e) { showTip(el, e.clientX, e.clientY); });
+      el.addEventListener('pointerleave', hideTip);
+      el.addEventListener('focus', function () { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); });
+      el.addEventListener('blur', hideTip);
+    });
+    window.addEventListener('scroll', hideTip, { passive: true });
+
+    // Line chart crosshair snaps to the nearest year
+    const cross = document.getElementById('lcCross');
+    document.querySelectorAll('.lc-hit').forEach(function (h) {
+      function on() { if (!cross) return; cross.setAttribute('x1', h.dataset.x); cross.setAttribute('x2', h.dataset.x); cross.style.opacity = 1; }
+      function off() { if (cross) cross.style.opacity = 0; }
+      h.addEventListener('pointerenter', on);
+      h.addEventListener('focus', on);
+      h.addEventListener('pointerleave', off);
+      h.addEventListener('blur', off);
+    });
+
+    // Stacked-segment labels only when they fit (never clipped)
+    function fitSegLabels() {
+      document.querySelectorAll('.seg[data-label]').forEach(function (sg) {
+        sg.textContent = sg.dataset.label;
+        if (sg.scrollWidth > sg.clientWidth + 1) sg.textContent = '';
+      });
+    }
+    fitSegLabels();
+    window.addEventListener('resize', fitSegLabels);
+    window.addEventListener('load', fitSegLabels);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSegLabels);
+    const stressEl = document.getElementById('stressTest');
+    if (stressEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { fitSegLabels(); ob.disconnect(); } }).observe(stressEl);
+    }
+
+    // Stress test: simulate a job loss
+    const stress = document.getElementById('stressTest');
+    const sBtn = document.getElementById('stressBtn');
+    function animateNum(el, to) {
+      const from = parseInt(el.dataset.cur || el.dataset.total, 10);
+      const t0 = performance.now();
+      function f(t) {
+        const pr = Math.min((t - t0) / 700, 1);
+        const e = 1 - Math.pow(1 - pr, 3);
+        el.textContent = '₹' + Math.round(from + (to - from) * e).toLocaleString('en-IN');
+        if (pr < 1) requestAnimationFrame(f); else el.dataset.cur = to;
+      }
+      requestAnimationFrame(f);
+    }
+    if (stress && sBtn) {
+      sBtn.addEventListener('click', function () {
+        const hit = !stress.classList.contains('is-hit');
+        stress.classList.toggle('is-hit', hit);
+        sBtn.setAttribute('aria-pressed', String(hit));
+        sBtn.textContent = hit ? '↺ Reset' : '⚡ Simulate a job loss';
+        stress.querySelectorAll('.stress-card').forEach(function (c) {
+          const n = c.querySelector('.stress-total .num');
+          const total = parseInt(n.dataset.total, 10), salary = parseInt(n.dataset.salary, 10);
+          animateNum(n, hit ? total - salary : total);
+          const v = c.querySelector('.stress-verdict');
+          v.textContent = hit ? v.dataset.hit : v.dataset.ok;
+        });
+        setTimeout(fitSegLabels, 850);
+      });
+    }
+
+    // Income calculator
+    const feeIn = document.getElementById('feeIn'), cliIn = document.getElementById('cliIn');
+    const rupee = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+    function calc() {
+      if (!feeIn || !cliIn) return;
+      const fee = +feeIn.value, n = +cliIn.value, m = fee * n;
+      document.getElementById('feeOut').textContent = rupee(fee);
+      document.getElementById('cliOut').textContent = n;
+      document.getElementById('calcMonth').textContent = rupee(m);
+      document.getElementById('calcYear').textContent = rupee(m * 12);
+      const r = m / 28000;
+      document.getElementById('calcVs').textContent = r >= 1 ? r.toFixed(1) + '×' : Math.round(r * 100) + '%';
+      const k = Math.ceil(18999 / fee);
+      document.getElementById('calcRoi').textContent = k + (k === 1 ? ' client payment' : ' client payments');
+      [feeIn, cliIn].forEach(function (i) { i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min)) * 100 + '%'); });
+    }
+    if (feeIn && cliIn) { feeIn.addEventListener('input', calc); cliIn.addEventListener('input', calc); calc(); }
+
+    // Proof lightbox (original posts)
+    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+    function openShot(src, alt) {
+      if (!lb || typeof lb.showModal !== 'function') { window.open(src, '_blank', 'noopener'); return; }
+      lbImg.src = src; lbImg.alt = alt || 'Original post';
+      lb.showModal();
+    }
+    document.querySelectorAll('.shot').forEach(function (b) {
+      b.addEventListener('click', function () { openShot(b.dataset.full, b.querySelector('img').alt); });
+    });
+    document.querySelectorAll('.t2-orig').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (lb && typeof lb.showModal === 'function') { e.preventDefault(); openShot(a.getAttribute('href'), 'Original post'); }
+      });
+    });
+    if (lb) lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.lb-close')) lb.close(); });
+  })();
 </script>
 </body>
 </html>
